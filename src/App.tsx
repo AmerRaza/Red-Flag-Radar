@@ -7,6 +7,7 @@ import CalibrationNudge from './components/CalibrationNudge';
 import AppLayout from './components/AppLayout';
 import LockScreen from './components/LockScreen';
 import Onboarding, { shouldShowOnboarding } from './components/Onboarding';
+import PrivacyNotice, { shouldShowPrivacyNotice } from './components/PrivacyNotice';
 import { ToastProvider } from './components/Toast';
 import { ThemeProvider } from './components/ThemeProvider';
 import Settings from './components/Settings';
@@ -21,6 +22,7 @@ import { isPinSet } from './utils/pin';
 function AppRouter() {
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null);
   const [showOnboarding, setShowOnboarding] = useState(shouldShowOnboarding());
+  const [showPrivacyNotice, setShowPrivacyNotice] = useState(shouldShowPrivacyNotice());
   const [locked, setLocked] = useState(isPinSet());
 
   useEffect(() => {
@@ -48,6 +50,7 @@ function AppRouter() {
       <ToastProvider>
         <div className="min-h-screen bg-paper">
           {showOnboarding && <Onboarding onComplete={() => setShowOnboarding(false)} />}
+          {!showOnboarding && showPrivacyNotice && <PrivacyNotice onAccept={() => setShowPrivacyNotice(false)} />}
           <CalibrationNudge />
           <AppLayout selectedPersonId={selectedPersonId} onSelectPerson={setSelectedPersonId}>
             <Routes>
