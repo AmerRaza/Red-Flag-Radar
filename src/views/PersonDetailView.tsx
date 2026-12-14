@@ -484,10 +484,26 @@ function EntryCard({ entry, personId, personName, personIntro, onDelete }: { ent
             {entry.outcome}
           </span>
         )}
+        {entry.impact && (
+          <span
+            className="text-xs font-semibold px-2 py-0.75 rounded-[999px]"
+            style={{
+              backgroundColor: entry.impact === 'high' ? '#FDF2F0' : entry.impact === 'medium' ? '#FFFBEB' : '#EDF5F1',
+              color: entry.impact === 'high' ? '#B1503A' : entry.impact === 'medium' ? '#92400E' : '#4A7A5C',
+            }}
+          >
+            Impact: {entry.impact}
+          </span>
+        )}
         {entry.feeling && (
           <span className="text-xs text-[#655C54]">felt: {entry.feeling}</span>
         )}
       </div>
+      {entry.impact === 'low' && (
+        <div className="mt-2 text-xs text-[#4A7A5C]">
+          Low impact — probably not worth extra worry.
+        </div>
+      )}
       {tactic && (
         <div className="mt-2 text-xs text-[#3F6E64] italic">
           Script: {tactic.script}

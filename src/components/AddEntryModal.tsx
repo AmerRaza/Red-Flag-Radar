@@ -75,6 +75,7 @@ export default function AddEntryModal({ onClose, onSave }: AddEntryModalProps) {
   const [tactic, setTactic] = useState('');
   const [outcome, setOutcome] = useState(OUTCOMES[0] as string);
   const [feeling, setFeeling] = useState('');
+  const [impact, setImpact] = useState<'' | 'low' | 'medium' | 'high'>('');
   const [suggestion, setSuggestion] = useState<any>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(false);
@@ -162,6 +163,7 @@ export default function AddEntryModal({ onClose, onSave }: AddEntryModalProps) {
       tacticTag: isRed ? (tactic || null) : null,
       outcome: isRed ? (outcome || null) : null,
       feeling: feeling.trim(),
+      impact: (impact || null) as 'low' | 'medium' | 'high' | null,
       date: new Date().toISOString(),
     });
   };
@@ -426,6 +428,36 @@ export default function AddEntryModal({ onClose, onSave }: AddEntryModalProps) {
                 placeholder="e.g. drained, relieved, heard"
                 style={{ boxSizing: 'border-box', fontFamily: 'inherit', minHeight: '48px' }}
               />
+            </div>
+
+            <div>
+              <label className="text-xs font-medium text-[#655C54] block mb-1.5">Impact on you (optional)</label>
+              <div className="grid grid-cols-3 gap-2">
+                {([
+                  { value: 'low', label: 'Low' },
+                  { value: 'medium', label: 'Medium' },
+                  { value: 'high', label: 'High' },
+                ] as const).map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => setImpact(impact === opt.value ? '' : opt.value)}
+                    className="py-2.5 px-2 rounded-xl border text-sm font-medium transition-colors"
+                    style={{
+                      borderColor: impact === opt.value ? (opt.value === 'high' ? '#B1503A' : opt.value === 'medium' ? '#D97706' : '#4A7A5C') : '#E4DDCE',
+                      backgroundColor: impact === opt.value ? (opt.value === 'high' ? '#FDF2F0' : opt.value === 'medium' ? '#FFFBEB' : '#EDF5F1') : '#F7F4EE',
+                      color: impact === opt.value ? (opt.value === 'high' ? '#B1503A' : opt.value === 'medium' ? '#92400E' : '#4A7A5C') : '#655C54',
+                      minHeight: '44px',
+                      fontFamily: 'inherit',
+                    }}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+              <div className="text-[11px] text-[#655C54] mt-1.5">
+                {impact === 'low' ? 'Low impact — probably not worth extra worry.' : impact === 'medium' ? 'Medium impact — notice if it repeats.' : impact === 'high' ? 'High impact — worth attention and care.' : 'Low impact can be a sign to let it go.'}
+              </div>
             </div>
           </div>
         )}

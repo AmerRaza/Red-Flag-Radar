@@ -17,6 +17,7 @@ export interface Entry {
   tacticTag: string | null;
   outcome: 'Acknowledged' | 'Denied' | 'Escalated' | 'Just dropped' | null;
   feeling: string;
+  impact?: 'low' | 'medium' | 'high' | null;
   createdAt: string;
 }
 

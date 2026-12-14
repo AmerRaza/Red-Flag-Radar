@@ -15,6 +15,7 @@ export default function EntryFormView() {
     tacticTag: '' as string,
     outcome: '' as 'Acknowledged' | 'Denied' | 'Escalated' | 'Just dropped' | '',
     feeling: '',
+    impact: '' as '' | 'low' | 'medium' | 'high',
     date: new Date().toISOString().split('T')[0],
   });
   const [isRecording, setIsRecording] = useState(false);
@@ -51,6 +52,7 @@ export default function EntryFormView() {
         tacticTag: entryData.tacticTag || '',
         outcome: entryData.outcome || '',
         feeling: entryData.feeling,
+        impact: (entryData.impact as any) || '',
         date: entryData.date.split('T')[0],
       });
     }
@@ -75,6 +77,7 @@ export default function EntryFormView() {
       tacticTag: formData.flagType === 'red' ? formData.tacticTag || null : null,
       outcome: formData.flagType === 'red' ? formData.outcome || null : null,
       feeling: formData.feeling,
+      impact: (formData.impact || null) as 'low' | 'medium' | 'high' | null,
     };
 
     if (entryId) {
@@ -510,6 +513,46 @@ export default function EntryFormView() {
               className="w-full px-4 py-3 rounded-lg border border-ink/20 bg-paper focus:outline-none focus:ring-2 focus:ring-teal/50 tap-target"
               placeholder="e.g., confused, hurt, relieved"
             />
+          </div>
+
+          {/* Impact */}
+          <div>
+            <label className="block text-sm font-medium mb-2">
+              Impact on you (optional)
+            </label>
+            <div className="grid grid-cols-3 gap-2">
+              {([
+                { value: 'low', label: 'Low', hint: 'Low impact — no need to over-worry' },
+                { value: 'medium', label: 'Medium', hint: 'Noticeable impact' },
+                { value: 'high', label: 'High', hint: 'High impact — worth attention' },
+              ] as const).map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => setFormData({ ...formData, impact: formData.impact === opt.value ? '' : opt.value })}
+                  className={`py-3 px-3 rounded-lg border-2 tap-target text-sm font-medium transition-colors ${
+                    formData.impact === opt.value
+                      ? opt.value === 'high'
+                        ? 'border-red-flag bg-red-flag/10 text-red-flag'
+                        : opt.value === 'medium'
+                          ? 'border-amber-500 bg-amber-50 text-amber-700'
+                          : 'border-green-flag bg-green-flag/10 text-green-flag'
+                      : 'border-ink/20 bg-paper text-ink/70'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <p className="text-xs text-ink/60 mt-2">
+              {formData.impact === 'low'
+                ? 'Low impact — probably not something to worry about right now.'
+                : formData.impact === 'medium'
+                  ? 'Medium impact — worth noticing if it repeats.'
+                  : formData.impact === 'high'
+                    ? 'High impact — take it seriously and take care of yourself.'
+                    : 'If impact is low, it may be irrelevant and not worth extra worry.'}
+            </p>
           </div>
 
           {/* Submit */}
