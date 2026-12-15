@@ -1,6 +1,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "red-flag-radar",
+  "account_id": "73fa1b56e8e44a82aecee4a5fd1e9c95",
   "compatibility_date": "2026-12-07",
   "observability": {
     "enabled": true
