@@ -4,6 +4,7 @@
 [![Local-First](https://shields.io)](#data--privacy-commitment)
 [![Live Demo](https://shields.io)](https://pages.dev)
 
+
 **A private, local-first relationship journaling PWA for tracking behavioral patterns, supporting CPTSD recovery, and reflecting safely—now 100% open source.**
 
 Originally developed as a **closed-source project**, **Red Flag Radar is now open source** under the MIT License so anyone can inspect the code, verify its privacy guarantees, or self-host their own instance.
