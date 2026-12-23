@@ -1,5 +1,5 @@
 # Red Flag Radar 🚩
-**MIT License** • **100% Open Source** • **Local-First Privacy** • **[Launch Live Demo](https://pages.dev)**
+**MIT License** • **100% Open Source** • **Local-First Privacy** • **[Launch Live Demo](https://red-flag-radar.zapshare.workers.dev/)**
 
 **A private, local-first relationship journaling PWA for tracking behavioral patterns, supporting CPTSD recovery, and reflecting safely—now 100% open source.**
 
