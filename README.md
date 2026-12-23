@@ -1,6 +1,8 @@
 # Red Flag Radar 🚩
 **MIT License** • **100% Open Source** • **Local-First Privacy** • **[Launch Live Demo](https://red-flag-radar.zapshare.workers.dev/)**
 
+![Red Flag Radar — Log the facts. See the pattern.](https://raw.githubusercontent.com/AmerRaza/Red-Flag-Radar/main/docs/linkedin-entry-logger.png)
+
 **A private, local-first relationship journaling PWA for tracking behavioral patterns, supporting CPTSD recovery, and reflecting safely—now 100% open source.**
 
 Originally developed as a **closed-source project**, **Red Flag Radar is now open source** under the MIT License so anyone can inspect the code, verify its privacy guarantees, or self-host their own instance.
