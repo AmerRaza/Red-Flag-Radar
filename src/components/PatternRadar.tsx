@@ -15,6 +15,20 @@ interface PatternRadarProps {
   refreshKey?: number;
 }
 
+// Short axis labels so the radar stays legible on very narrow screens.
+const RADAR_LABELS: Record<string, string> = {
+  gaslighting: 'Gaslighting',
+  goalposts: 'Goalposts',
+  lovebomb: 'Love-Bomb',
+  bandwagon: 'Bandwagon',
+  toneshift: 'Tone Shift',
+  guilt: 'Guilt-Trip',
+  silent: 'Silent',
+  unauthorized: 'Unauthorized',
+  'boundary-break': 'Boundary',
+  untagged: 'Untagged',
+};
+
 export default function PatternRadar({ personId, refreshKey }: PatternRadarProps) {
   const [data, setData] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
@@ -27,10 +41,10 @@ export default function PatternRadar({ personId, refreshKey }: PatternRadarProps
     const counts = await getTacticCounts(personId);
     const chartData = [
       ...TACTICS.filter(t => t.id !== 'unsure').map(tactic => ({
-        tactic: tactic.name,
+        tactic: RADAR_LABELS[tactic.id] || tactic.name,
         value: counts[tactic.id] || 0,
       })),
-      ...(counts['untagged'] ? [{ tactic: 'Untagged', value: counts['untagged'] }] : []),
+      ...(counts['untagged'] ? [{ tactic: RADAR_LABELS.untagged, value: counts['untagged'] }] : []),
     ];
     setData(chartData);
     setLoading(false);
@@ -58,13 +72,13 @@ export default function PatternRadar({ personId, refreshKey }: PatternRadarProps
   }
 
   return (
-    <div className="rounded-xl">
-      <ResponsiveContainer width="100%" height={360}>
-        <RadarChart data={data} outerRadius="70%">
+    <div className="rounded-xl overflow-hidden">
+      <ResponsiveContainer width="100%" height={250}>
+        <RadarChart data={data} outerRadius="50%">
           <PolarGrid stroke="#262220" strokeOpacity={0.1} />
           <PolarAngleAxis
             dataKey="tactic"
-            tick={{ fill: '#262220', fontSize: 10 }}
+            tick={{ fill: '#262220', fontSize: 9.5 }}
             tickLine={false}
           />
           <PolarRadiusAxis

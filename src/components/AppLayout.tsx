@@ -60,7 +60,7 @@ export default function AppLayout({ children, selectedPersonId, onSelectPerson }
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex min-h-screen bg-[#F7F4EE] rounded-xl overflow-hidden border border-[#E4DDCE]" style={{ fontFamily: "'Inter', sans-serif", color: '#262220' }}>
+    <div className="flex min-h-screen bg-[#F7F4EE] lg:rounded-xl lg:overflow-hidden lg:border lg:border-[#E4DDCE]" style={{ fontFamily: "'Inter', sans-serif", color: '#262220' }}>
       {/* Mobile Overlay */}
       {sidebarOpen && (
         <div
@@ -70,12 +70,15 @@ export default function AppLayout({ children, selectedPersonId, onSelectPerson }
       )}
 
       {/* Sidebar */}
-      <div className={`
+      <div
+        className={`
         fixed lg:static inset-y-0 left-0 z-40
-        w-[280px] lg:w-[260px] flex-shrink-0 bg-[#FFFFFF] border-r border-[#E4DDCE] flex flex-col
+        w-[280px] max-w-[85vw] lg:max-w-none lg:w-[260px] flex-shrink-0 bg-[#FFFFFF] border-r border-[#E4DDCE] flex flex-col
         transform transition-transform duration-200 ease-out
         ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
-      `}>
+      `}
+        style={{ paddingTop: 'env(safe-area-inset-top)', paddingBottom: 'env(safe-area-inset-bottom)' }}
+      >
         <div className="p-5 pb-3 cursor-pointer" onClick={() => { onSelectPerson(''); navigate('/'); setSidebarOpen(false); }}>
           <div className="font-fraunces font-semibold text-xl tracking-tight" style={{ fontFamily: "'Fraunces', serif" }}>
             Red Flag Radar
@@ -155,7 +158,7 @@ export default function AppLayout({ children, selectedPersonId, onSelectPerson }
       </div>
 
       {/* Main content */}
-      <div className="flex-1 flex flex-col min-h-screen overflow-hidden">
+      <div className="flex-1 flex flex-col min-h-screen min-w-0">
         {/* Mobile Header */}
         <div className="lg:hidden flex items-center p-4 border-b border-[#E4DDCE] bg-white">
           <button
@@ -187,7 +190,7 @@ export default function AppLayout({ children, selectedPersonId, onSelectPerson }
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-[#FFFFFF] rounded-t-2xl sm:rounded-2xl w-full sm:w-[400px] max-h-[90vh] overflow-y-auto shadow-2xl"
+            className="bg-[#FFFFFF] rounded-t-2xl sm:rounded-2xl w-full sm:w-[400px] max-h-[90dvh] overflow-y-auto shadow-2xl"
             style={{ fontFamily: "'Inter', sans-serif", color: '#262220', paddingBottom: 'env(safe-area-inset-bottom, 16px)' }}
           >
             {/* Header */}

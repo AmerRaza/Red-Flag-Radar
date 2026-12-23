@@ -175,7 +175,7 @@ export default function AddEntryModal({ onClose, onSave }: AddEntryModalProps) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[#FFFFFF] rounded-t-2xl sm:rounded-2xl w-full sm:w-[480px] max-h-[92vh] overflow-y-auto shadow-2xl"
+        className="bg-[#FFFFFF] rounded-t-2xl sm:rounded-2xl w-full sm:w-[480px] max-h-[92dvh] overflow-y-auto shadow-2xl"
         style={{ fontFamily: "'Inter', sans-serif", color: INK, paddingBottom: 'env(safe-area-inset-bottom, 16px)' }}
       >
         {/* Header */}
@@ -256,38 +256,41 @@ export default function AddEntryModal({ onClose, onSave }: AddEntryModalProps) {
                 <button
                   type="button"
                   onClick={() => { setFlagType('red'); setTactic(''); setOutcome(''); }}
-                  className={`py-3 px-3 rounded-xl border-2 text-sm font-medium transition-all ${
+                  className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-3 px-2 sm:px-3 rounded-xl border-2 text-sm font-medium whitespace-nowrap transition-all ${
                     isRed
                       ? 'border-[#B1503A] bg-[#FDF6F4] text-[#B1503A]'
                       : 'border-[#E4DDCE] bg-transparent text-[#655C54] hover:border-[#B1503A]/50'
                   }`}
                   style={{ minHeight: '48px' }}
                 >
-                  🔴 Red flag
+                  <span aria-hidden="true">🔴</span>
+                  <span>Red flag</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setFlagType('green'); setTactic(''); setOutcome(''); }}
-                  className={`py-3 px-3 rounded-xl border-2 text-sm font-medium transition-all ${
+                  className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-3 px-2 sm:px-3 rounded-xl border-2 text-sm font-medium whitespace-nowrap transition-all ${
                     isGreen
                       ? 'border-[#5E7C4F] bg-[#F4F7F2] text-[#5E7C4F]'
                       : 'border-[#E4DDCE] bg-transparent text-[#655C54] hover:border-[#5E7C4F]/50'
                   }`}
                   style={{ minHeight: '48px' }}
                 >
-                  🟢 Green flag
+                  <span aria-hidden="true">🟢</span>
+                  <span>Green flag</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => { setFlagType('none'); setTactic(''); setOutcome(''); }}
-                  className={`py-3 px-3 rounded-xl border-2 text-sm font-medium transition-all ${
+                  className={`flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-1.5 py-3 px-2 sm:px-3 rounded-xl border-2 text-sm font-medium whitespace-nowrap transition-all ${
                     flagType === 'none'
                       ? 'border-[#3F6E64] bg-[#DCE8E4] text-[#3F6E64]'
                       : 'border-[#E4DDCE] bg-transparent text-[#655C54] hover:border-[#3F6E64]/50'
                   }`}
                   style={{ minHeight: '48px' }}
                 >
-                  📝 Note
+                  <span aria-hidden="true">📝</span>
+                  <span>Note</span>
                 </button>
               </div>
             </div>

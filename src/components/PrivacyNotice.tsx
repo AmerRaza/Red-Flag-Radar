@@ -27,7 +27,7 @@ export default function PrivacyNotice({ onAccept }: PrivacyNoticeProps) {
       aria-modal="true"
       aria-label="Privacy and storage notice"
     >
-      <div className="bg-[#FFFFFF] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[90vh] overflow-y-auto shadow-2xl">
+      <div className="bg-[#FFFFFF] rounded-t-2xl sm:rounded-2xl w-full sm:max-w-lg max-h-[90dvh] overflow-y-auto shadow-2xl">
         <div className="p-6 pb-4 border-b border-[#E4DDCE]">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-full bg-[#DCE8E4] flex items-center justify-center flex-shrink-0 mt-0.5">

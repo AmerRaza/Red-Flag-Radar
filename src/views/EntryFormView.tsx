@@ -382,7 +382,7 @@ export default function EntryFormView() {
               <button
                 type="button"
                 onClick={() => setFormData({ ...formData, flagType: 'red', tacticTag: '', outcome: '' })}
-                className={`py-3 px-4 rounded-lg border-2 tap-target font-medium transition-colors ${
+                className={`py-3 px-2 sm:px-4 rounded-lg border-2 tap-target font-medium text-xs sm:text-sm whitespace-nowrap transition-colors ${
                   isRed ? 'border-red-flag bg-red-flag/10 text-red-flag' : 'border-ink/20 bg-paper'
                 }`}
               >
@@ -391,7 +391,7 @@ export default function EntryFormView() {
               <button
                 type="button"
                 onClick={() => setFormData({ ...formData, flagType: 'green', tacticTag: '', outcome: '' })}
-                className={`py-3 px-4 rounded-lg border-2 tap-target font-medium transition-colors ${
+                className={`py-3 px-2 sm:px-4 rounded-lg border-2 tap-target font-medium text-xs sm:text-sm whitespace-nowrap transition-colors ${
                   isGreen ? 'border-green-flag bg-green-flag/10 text-green-flag' : 'border-ink/20 bg-paper'
                 }`}
               >
@@ -400,7 +400,7 @@ export default function EntryFormView() {
               <button
                 type="button"
                 onClick={() => setFormData({ ...formData, flagType: 'none', tacticTag: '', outcome: '' })}
-                className={`py-3 px-4 rounded-lg border-2 tap-target font-medium transition-colors ${
+                className={`py-3 px-2 sm:px-4 rounded-lg border-2 tap-target font-medium text-xs sm:text-sm whitespace-nowrap transition-colors ${
                   formData.flagType === 'none' ? 'border-teal bg-teal/10 text-teal' : 'border-ink/20 bg-paper'
                 }`}
               >

@@ -35,7 +35,7 @@ export default function CalibrationNudge() {
 
   return (
     <div className="fixed top-0 left-0 right-0 z-50 safe-top">
-      <div className="bg-teal/10 border-b border-teal/30 p-4">
+      <div className="bg-[#E8F0EE] border-b border-teal/30 shadow-sm p-4">
         <div className="max-w-lg mx-auto">
           <p className="text-sm text-ink mb-3">
             <strong>A moment to reflect:</strong> {nudgeText}

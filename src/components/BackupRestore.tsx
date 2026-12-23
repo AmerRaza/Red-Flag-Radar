@@ -70,7 +70,7 @@ export default function BackupRestore() {
 
   return (
     <>
-      <div className="flex gap-3">
+      <div className="flex flex-col sm:flex-row gap-3">
         <button
           onClick={handleExport}
           className="flex-1 py-3 px-4 rounded-xl border-2 border-[#3F6E64] text-[#3F6E64] font-semibold text-sm bg-transparent hover:bg-[#DCE8E4] transition-colors"

@@ -128,33 +128,33 @@ export default function PersonDetailView({ onSelectPerson }: PersonDetailViewPro
   return (
     <div className="flex flex-col animate-fade-in">
       {/* Header */}
-      <div className="flex justify-between items-start mb-4">
-        <div>
-          <div className="font-fraunces text-[24px] font-semibold" style={{ fontFamily: "'Fraunces', serif" }}>
+      <div className="flex flex-col gap-3 sm:flex-row sm:justify-between sm:items-start sm:gap-4 mb-4">
+        <div className="min-w-0">
+          <div className="font-fraunces text-[24px] font-semibold break-words" style={{ fontFamily: "'Fraunces', serif" }}>
             {person.name}
           </div>
           <div className="text-xs text-[#655C54] mt-0.5">
             {person.relationshipType} · {entries.length} logged {entries.length === 1 ? 'entry' : 'entries'}
           </div>
         </div>
-        <div className="flex gap-2">
+        <div className="grid grid-cols-2 gap-2 w-full sm:flex sm:flex-wrap sm:w-auto sm:items-center">
           <button
             onClick={() => setShowAddEntry(true)}
-            className="px-3.5 py-2 rounded-lg border-none bg-[#3F6E64] text-white font-semibold text-xs cursor-pointer"
+            className="w-full sm:w-auto flex items-center justify-center whitespace-nowrap px-3.5 py-2 rounded-lg border-none bg-[#3F6E64] text-white font-semibold text-xs cursor-pointer tap-target"
             style={{ fontFamily: 'inherit' }}
           >
             + Log an entry
           </button>
           <button
             onClick={openEditPerson}
-            className="px-3 py-2 rounded-lg border border-[#E4DDCE] bg-transparent text-[#655C54] text-xs cursor-pointer"
+            className="w-full sm:w-auto flex items-center justify-center whitespace-nowrap px-3 py-2 rounded-lg border border-[#E4DDCE] bg-transparent text-[#655C54] text-xs cursor-pointer tap-target"
             style={{ fontFamily: 'inherit' }}
           >
             Edit
           </button>
           <button
             onClick={handleDeletePerson}
-            className="px-3 py-2 rounded-lg border border-[#E4DDCE] bg-transparent text-[#655C54] text-xs cursor-pointer"
+            className="w-full sm:w-auto flex items-center justify-center whitespace-nowrap px-3 py-2 rounded-lg border border-[#E4DDCE] bg-transparent text-[#655C54] text-xs cursor-pointer tap-target"
             style={{ fontFamily: 'inherit' }}
           >
             Remove
@@ -164,7 +164,7 @@ export default function PersonDetailView({ onSelectPerson }: PersonDetailViewPro
       </div>
 
       {/* Pattern Radar */}
-      <div className="mt-5 bg-[#FFFFFF] border border-[#E4DDCE] rounded-[12px] p-4">
+      <div className="mt-5 bg-[#FFFFFF] border border-[#E4DDCE] rounded-[12px] p-4 overflow-hidden">
         <div className="text-xs font-semibold mb-0.5">Pattern Radar</div>
         <div className="text-xs text-[#655C54] mb-1.5">Shape grows with repetition, not with any single moment.</div>
         {entries.length === 0 ? (
@@ -180,7 +180,7 @@ export default function PersonDetailView({ onSelectPerson }: PersonDetailViewPro
             </div>
           </div>
         ) : (
-          <div className="h-[380px] overflow-visible">
+          <div className="w-full overflow-hidden">
             <PatternRadar personId={id!} refreshKey={refreshKey} />
           </div>
         )}
@@ -348,7 +348,7 @@ export default function PersonDetailView({ onSelectPerson }: PersonDetailViewPro
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="bg-white rounded-t-2xl sm:rounded-2xl w-full sm:w-[400px] shadow-2xl"
+            className="bg-white rounded-t-2xl sm:rounded-2xl w-full sm:w-[400px] max-h-[90dvh] overflow-y-auto shadow-2xl"
             style={{ fontFamily: "'Inter', sans-serif", paddingBottom: 'env(safe-area-inset-bottom, 16px)' }}
           >
             <div className="flex items-center justify-between p-5 pb-3 border-b border-[#E4DDCE]">
